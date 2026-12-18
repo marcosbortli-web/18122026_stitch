@@ -1,0 +1,891 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Algoritmos Clássicos com JavaScript — AlgoLab SENAI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#F59E0B',
+        'on-accent': '#1A1B23',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#CAD3FF',
+        'light-secondary': '#855300',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEA619',
+        'light-on-secondary-container': '#684000',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFC9B7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-secondary': '#FFB95F',
+        'dark-on-secondary': '#472A00',
+        'dark-secondary-container': '#EE9800',
+        'dark-on-secondary-container': '#5B3800',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'code': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'code-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'step-highlight': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'step-highlight': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'step-highlight': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .view { display: none; }
+    .view.active { display: block; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Navbar -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest/95 border-b border-light-outline-variant/40">
+      <div class="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#inicio" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-sm" data-route="inicio">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-accent text-on-accent font-code text-label-lg font-bold shadow-sm">JS</span>
+          <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">AlgoLab SENAI</span>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="menuToggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Abrir menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+
+        <!-- Desktop Navigation -->
+        <nav id="mainNav" class="hidden lg:flex items-center gap-gutter-xs" aria-label="Navegação principal">
+          <a href="#inicio" data-route="inicio" class="nav-link px-3 py-1.5 rounded-full font-label text-label-sm bg-light-primary text-light-on-primary transition-colors duration-state-change">Início</a>
+          <a href="#fibonacci" data-route="fibonacci" class="nav-link px-3 py-1.5 rounded-full font-label text-label-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">Fibonacci</a>
+          <a href="#primos" data-route="primos" class="nav-link px-3 py-1.5 rounded-full font-label text-label-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">Primos</a>
+          <a href="#fatorial" data-route="fatorial" class="nav-link px-3 py-1.5 rounded-full font-label text-label-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">Fatorial</a>
+          <a href="#mdc" data-route="mdc" class="nav-link px-3 py-1.5 rounded-full font-label text-label-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">MDC</a>
+          <a href="#busca-binaria" data-route="busca-binaria" class="nav-link px-3 py-1.5 rounded-full font-label text-label-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">Busca Binária</a>
+          <a href="#bubble-sort" data-route="bubble-sort" class="nav-link px-3 py-1.5 rounded-full font-label text-label-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">Bubble Sort</a>
+          <a href="#historico" data-route="historico" class="nav-link px-3 py-1.5 rounded-full font-label text-label-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">Histórico</a>
+          <a href="#sobre" data-route="sobre" class="nav-link px-3 py-1.5 rounded-full font-label text-label-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">Sobre</a>
+        </nav>
+      </div>
+
+      <!-- Mobile Dropdown Navigation -->
+      <nav id="mobileNav" class="hidden lg:hidden border-t border-light-outline-variant/30 bg-light-surface-container-lowest px-page-margin py-gutter-sm" aria-label="Navegação móvel">
+        <div class="flex flex-wrap gap-gutter-xs">
+          <a href="#inicio" data-route="inicio" class="nav-link-mobile px-3 py-1.5 rounded-full font-label text-label-sm bg-light-primary text-light-on-primary">Início</a>
+          <a href="#fibonacci" data-route="fibonacci" class="nav-link-mobile px-3 py-1.5 rounded-full font-label text-label-sm text-light-on-surface-variant hover:bg-light-surface-container">Fibonacci</a>
+          <a href="#primos" data-route="primos" class="nav-link-mobile px-3 py-1.5 rounded-full font-label text-label-sm text-light-on-surface-variant hover:bg-light-surface-container">Primos</a>
+          <a href="#fatorial" data-route="fatorial" class="nav-link-mobile px-3 py-1.5 rounded-full font-label text-label-sm text-light-on-surface-variant hover:bg-light-surface-container">Fatorial</a>
+          <a href="#mdc" data-route="mdc" class="nav-link-mobile px-3 py-1.5 rounded-full font-label text-label-sm text-light-on-surface-variant hover:bg-light-surface-container">MDC</a>
+          <a href="#busca-binaria" data-route="busca-binaria" class="nav-link-mobile px-3 py-1.5 rounded-full font-label text-label-sm text-light-on-surface-variant hover:bg-light-surface-container">Busca Binária</a>
+          <a href="#bubble-sort" data-route="bubble-sort" class="nav-link-mobile px-3 py-1.5 rounded-full font-label text-label-sm text-light-on-surface-variant hover:bg-light-surface-container">Bubble Sort</a>
+          <a href="#historico" data-route="historico" class="nav-link-mobile px-3 py-1.5 rounded-full font-label text-label-sm text-light-on-surface-variant hover:bg-light-surface-container">Histórico</a>
+          <a href="#sobre" data-route="sobre" class="nav-link-mobile px-3 py-1.5 rounded-full font-label text-label-sm text-light-on-surface-variant hover:bg-light-surface-container">Sobre</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-page-margin py-section">
+      <!-- Página Inicial -->
+      <section id="view-inicio" class="view active">
+        <div class="bg-light-surface-container-lowest rounded-lg p-gutter-lg md:p-gutter-xl shadow-[0_4px_20px_rgba(26,27,35,0.05)] mb-section">
+          <div class="max-w-3xl flex flex-col gap-gutter-md">
+            <span class="inline-flex items-center gap-gutter-xs w-fit px-3 py-1 rounded-full bg-light-surface-container-low text-light-primary font-label text-label-sm" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">terminal</span>
+              Laboratório de Ensino • JavaScript Puro
+            </span>
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+              Explorando Algoritmos Clássicos com JavaScript
+            </h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+              Uma aplicação web interativa para testar, visualizar o passo a passo e entender a lógica por trás dos principais algoritmos da programação — com validação de entradas e histórico salvo no navegador.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+              <button type="button" data-goto="fibonacci" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-[0.98] transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+                <span data-design-text-token="label-lg">Começar com Fibonacci</span>
+              </button>
+              <button type="button" data-goto="sobre" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-[0.98] transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Conhecer a Dupla</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-md mb-gutter-md">
+          <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Algoritmos Disponíveis</h2>
+          <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">6 módulos interativos</span>
+        </div>
+
+        <div id="homeCards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+          <!-- Populated dynamically on load with fallback static cards -->
+        </div>
+      </section>
+
+      <!-- Página Dinâmica de Cada Algoritmo -->
+      <section id="view-algoritmo" class="view">
+        <div class="flex flex-col gap-gutter-xs mb-gutter-lg">
+          <span id="algoBadge" class="inline-flex w-fit px-3 py-1 rounded-full bg-light-surface-container-low text-light-primary font-label text-label-sm" data-design-text-token="label-sm">Algoritmo #1</span>
+          <h1 id="algoTitle" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Sequência de Fibonacci</h1>
+          <p id="algoSubtitle" class="font-body text-body-lg text-light-on-surface-variant max-w-prose" data-design-text-token="body-lg"></p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md items-start mb-gutter-md">
+          <!-- Painel de Interação -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest text-light-on-surface rounded-lg p-gutter-md shadow-[0_4px_20px_rgba(26,27,35,0.05)] flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Testar Algoritmo</h2>
+              <span class="material-symbols-outlined text-light-primary text-[22px]" aria-hidden="true">tune</span>
+            </header>
+
+            <form id="algoForm" class="flex flex-col gap-gutter-md" novalidate>
+              <div id="inputsContainer" class="flex flex-col gap-gutter-md"></div>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <button type="submit" id="btnCalcular" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-[0.98] transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Calcular</span>
+                </button>
+                <button type="button" id="btnLimparCampos" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-[0.98] transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Limpar</span>
+                </button>
+              </div>
+            </form>
+
+            <div class="pt-gutter-sm border-t border-light-outline-variant/30 flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Exemplos pré-definidos (clique para carregar):</span>
+              <div id="examplesContainer" class="flex flex-wrap gap-gutter-xs"></div>
+            </div>
+
+            <div id="errorBox" class="hidden rounded-md bg-light-error-container text-light-on-error-container px-gutter-md py-3 font-body text-body-md" role="alert"></div>
+
+            <div id="resultBox" class="hidden rounded-md bg-success-container text-on-success-container px-gutter-md py-3 flex flex-col gap-gutter-xs" aria-live="polite">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Resultado:</span>
+              <div id="resultValue" class="font-code text-code-md font-semibold tabular-nums"></div>
+            </div>
+          </article>
+
+          <!-- Painel de Explicação e Código -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest text-light-on-surface rounded-lg p-gutter-md shadow-[0_4px_20px_rgba(26,27,35,0.05)] flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Como funciona</h2>
+              <span class="material-symbols-outlined text-light-secondary text-[22px]" aria-hidden="true">menu_book</span>
+            </header>
+            <p id="algoExplanation" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md"></p>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Implementação em JavaScript</h3>
+              <pre class="rounded-md bg-light-inverse-surface text-light-inverse-on-surface p-gutter-md overflow-x-auto font-code text-code-md"><code id="algoCode"></code></pre>
+            </div>
+          </article>
+        </div>
+
+        <!-- Passo a Passo Visual -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest text-light-on-surface rounded-lg p-gutter-md shadow-[0_4px_20px_rgba(26,27,35,0.05)] flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Passo a Passo Visual</h2>
+            <span id="stepsCounter" class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Aguardando execução...</span>
+          </div>
+          <div id="visualArrayContainer" class="hidden flex flex-wrap items-center gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container-low"></div>
+          <div id="stepsList" class="flex flex-col gap-gutter-xs">
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Informe uma entrada e clique em <strong>Calcular</strong> (ou escolha um exemplo) para visualizar cada etapa.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Página de Histórico -->
+      <section id="view-historico" class="view">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md mb-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="inline-flex w-fit px-3 py-1 rounded-full bg-light-surface-container-low text-light-primary font-label text-label-sm" data-design-text-token="label-sm">LocalStorage</span>
+            <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Histórico de Execuções</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">As últimas 20 execuções bem-sucedidas ficam salvas mesmo após recarregar a página.</p>
+          </div>
+          <button id="btnClearHistory" type="button" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-light-error text-light-on-error font-label text-label-lg hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-error active:scale-[0.98] transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+            <span data-design-text-token="label-lg">Limpar Histórico</span>
+          </button>
+        </div>
+
+        <div id="historyStatus" class="hidden mb-gutter-md rounded-md bg-warning-container text-on-warning-container px-gutter-md py-3 font-body text-body-md"></div>
+
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-light-surface-container-lowest rounded-lg shadow-[0_4px_20px_rgba(26,27,35,0.05)]">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant/40">
+              <tr>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-light-on-surface-variant">
+                  <span data-design-text-token="label-sm">Data/Hora</span>
+                </th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-light-on-surface-variant">
+                  <span data-design-text-token="label-sm">Algoritmo</span>
+                </th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-light-on-surface-variant">
+                  <span data-design-text-token="label-sm">Entrada</span>
+                </th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-light-on-surface-variant">
+                  <span data-design-text-token="label-sm">Resultado</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="historyBody" class="divide-y divide-light-outline-variant/30"></tbody>
+          </table>
+          <div id="historyEmpty" class="hidden p-gutter-xl text-center font-body text-body-md text-light-on-surface-variant">
+            Nenhuma execução registrada ainda. Teste um algoritmo para preencher o histórico!
+          </div>
+        </div>
+      </section>
+
+      <!-- Página Sobre -->
+      <section id="view-sobre" class="view">
+        <div class="flex flex-col gap-gutter-xs mb-gutter-lg">
+          <span class="inline-flex w-fit px-3 py-1 rounded-full bg-light-surface-container-low text-light-primary font-label text-label-sm" data-design-text-token="label-sm">Ficha da Dupla</span>
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Sobre o Projeto</h1>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest text-light-on-surface rounded-lg p-gutter-md shadow-[0_4px_20px_rgba(26,27,35,0.05)] flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Identificação</h2>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
+              <li><strong class="text-light-on-surface">Integrante 1:</strong> [Nome do Aluno 1]</li>
+              <li><strong class="text-light-on-surface">Integrante 2:</strong> [Nome do Aluno 2]</li>
+              <li><strong class="text-light-on-surface">Turma / Turno:</strong> [Sua Turma] / [Seu Turno]</li>
+              <li><strong class="text-light-on-surface">Curso / U.C.:</strong> [Seu Curso] / [Unidade Curricular]</li>
+              <li><strong class="text-light-on-surface">Professor(a):</strong> [Nome do Professor(a)]</li>
+            </ul>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest text-light-on-surface rounded-lg p-gutter-md shadow-[0_4px_20px_rgba(26,27,35,0.05)] flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Objetivo &amp; Tecnologias</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Desenvolver uma aplicação web educativa que permita a estudantes compreender algoritmos clássicos por meio de execução interativa, validação de dados, visualização passo a passo e persistência em histórico local.
+            </p>
+            <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+              <span class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">HTML5 Semântico</span>
+              <span class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">CSS3 Responsivo</span>
+              <span class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">JavaScript ES6+</span>
+              <span class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">LocalStorage API</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant/40 bg-light-surface-container-lowest">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+          Projeto SENAI — Explorando Algoritmos Clássicos com JavaScript
+        </p>
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">AlgoLab SENAI</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'algolab_senai_history_v1';
+      let memoryHistory = [
+        { date: '18/12/2026 14:32', algo: 'Fibonacci', input: 'N = 7', result: '0, 1, 1, 2, 3, 5, 8' },
+        { date: '18/12/2026 14:35', algo: 'Busca Binária', input: '[2, 5, 8, 12, 16, 23, 38], alvo = 23', result: 'Índice 5' },
+        { date: '18/12/2026 14:38', algo: 'Bubble Sort', input: '[64, 34, 25, 12, 22]', result: '[12, 22, 25, 34, 64]' }
+      ];
+
+      function readHistory() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return memoryHistory;
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : memoryHistory;
+        } catch (e) {
+          return memoryHistory;
+        }
+      }
+
+      function writeHistory(items) {
+        memoryHistory = items.slice(0, 20);
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(memoryHistory));
+        } catch (e) {
+          // Sandboxed iframe fallback
+        }
+      }
+
+      function formatNow() {
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+
+      const ALGORITHMS = {
+        fibonacci: {
+          badge: 'Algoritmo #1 • Sequências',
+          title: 'Sequência de Fibonacci',
+          subtitle: 'Gera os N primeiros termos onde cada número é a soma dos dois anteriores.',
+          category: 'Sequência',
+          icon: 'timeline',
+          explanation: 'A sequência de Fibonacci inicia com 0 e 1. A partir do terceiro termo, cada posição é calculada somando os dois valores imediatamente anteriores. A abordagem iterativa executa em tempo linear O(n) e evita o custo exponencial da recursão simples.',
+          code: `function fibonacci(n) {\n  if (n <= 0) return [];\n  if (n === 1) return [0];\n  const seq = [0, 1];\n  for (let i = 2; i < n; i++) {\n    seq.push(seq[i - 1] + seq[i - 2]);\n  }\n  return seq;\n}`,
+          inputs: [
+            { id: 'n', label: 'Quantidade de termos (N)', placeholder: 'Ex: 8', hint: 'Informe um inteiro entre 1 e 25.' }
+          ],
+          examples: [
+            { label: '5 termos', values: { n: '5' } },
+            { label: '8 termos', values: { n: '8' } },
+            { label: '12 termos', values: { n: '12' } }
+          ],
+          run(vals) {
+            const n = Number(vals.n);
+            if (!Number.isInteger(n) || n < 1 || n > 25) {
+              return { error: 'Informe um número inteiro entre 1 e 25.' };
+            }
+            const seq = n === 1 ? [0] : [0, 1];
+            const steps = [];
+            steps.push(`Início: termos base = [${seq.join(', ')}]`);
+            for (let i = 2; i < n; i++) {
+              const next = seq[i - 1] + seq[i - 2];
+              seq.push(next);
+              steps.push(`Termo ${i + 1}: ${seq[i - 2]} + ${seq[i - 1]} = ${next}`);
+            }
+            return {
+              inputText: `N = ${n}`,
+              resultText: seq.join(', '),
+              arrayVisual: seq.map((v, idx) => ({ val: v, highlight: idx === seq.length - 1 })),
+              steps
+            };
+          }
+        },
+        primos: {
+          badge: 'Algoritmo #2 • Teoria dos Números',
+          title: 'Números Primos',
+          subtitle: 'Verifica se um número é primo testando divisores até a raiz quadrada.',
+          category: 'Divisibilidade',
+          icon: 'tag',
+          explanation: 'Um número inteiro maior que 1 é primo quando possui apenas dois divisores: 1 e ele mesmo. Testar divisores apenas até √n reduz drasticamente o número de verificações para O(√n).',
+          code: `function ehPrimo(n) {\n  if (n < 2) return false;\n  for (let d = 2; d * d <= n; d++) {\n    if (n % d === 0) return false;\n  }\n  return true;\n}`,
+          inputs: [
+            { id: 'n', label: 'Número inteiro', placeholder: 'Ex: 29', hint: 'Informe um inteiro maior ou igual a 1.' }
+          ],
+          examples: [
+            { label: '29 (Primo)', values: { n: '29' } },
+            { label: '36 (Composto)', values: { n: '36' } },
+            { label: '97 (Primo)', values: { n: '97' } }
+          ],
+          run(vals) {
+            const n = Number(vals.n);
+            if (!Number.isInteger(n) || n < 1) {
+              return { error: 'Informe um número inteiro positivo (>= 1).' };
+            }
+            const steps = [];
+            if (n < 2) {
+              steps.push(`${n} é menor que 2, portanto não é primo.`);
+              return { inputText: `n = ${n}`, resultText: `${n} não é primo`, steps };
+            }
+            const limit = Math.floor(Math.sqrt(n));
+            steps.push(`Testando divisores de 2 até √${n} ≈ ${limit}.`);
+            for (let d = 2; d <= limit; d++) {
+              const resto = n % d;
+              steps.push(`${n} % ${d} = ${resto}`);
+              if (resto === 0) {
+                steps.push(`Divisor encontrado (${d}). Encerrando.`);
+                return { inputText: `n = ${n}`, resultText: `${n} não é primo (divisível por ${d})`, steps };
+              }
+            }
+            steps.push(`Nenhum divisor encontrado até ${limit}.`);
+            return { inputText: `n = ${n}`, resultText: `${n} é primo`, steps };
+          }
+        },
+        fatorial: {
+          badge: 'Algoritmo #3 • Multiplicação Iterativa',
+          title: 'Fatorial',
+          subtitle: 'Calcula n! multiplicando todos os inteiros positivos de 1 até n.',
+          category: 'Combinatória',
+          icon: 'calculate',
+          explanation: 'O fatorial de n (n!) representa o produto de todos os inteiros positivos menores ou iguais a n, sendo 0! = 1 por definição. Muito usado em análise combinatória e probabilidade.',
+          code: `function fatorial(n) {\n  let res = 1;\n  for (let i = 2; i <= n; i++) {\n    res *= i;\n  }\n  return res;\n}`,
+          inputs: [
+            { id: 'n', label: 'Valor de N', placeholder: 'Ex: 6', hint: 'Informe um inteiro entre 0 e 18.' }
+          ],
+          examples: [
+            { label: '0!', values: { n: '0' } },
+            { label: '5!', values: { n: '5' } },
+            { label: '8!', values: { n: '8' } }
+          ],
+          run(vals) {
+            const n = Number(vals.n);
+            if (!Number.isInteger(n) || n < 0 || n > 18) {
+              return { error: 'Informe um número inteiro entre 0 e 18.' };
+            }
+            let res = 1;
+            const steps = [`Início: resultado = 1`];
+            for (let i = 2; i <= n; i++) {
+              const prev = res;
+              res *= i;
+              steps.push(`Passo ${i - 1}: ${prev} × ${i} = ${res}`);
+            }
+            return { inputText: `${n}!`, resultText: String(res), steps };
+          }
+        },
+        mdc: {
+          badge: 'Algoritmo #4 • Algoritmo de Euclides',
+          title: 'MDC (Máximo Divisor Comum)',
+          subtitle: 'Encontra o maior divisor comum entre dois inteiros por divisões sucessivas.',
+          category: 'Euclides',
+          icon: 'percent',
+          explanation: 'O Algoritmo de Euclides substitui o par (a, b) por (b, a % b) repetidamente até que o resto seja zero. O último divisor não nulo é o MDC.',
+          code: `function mdc(a, b) {\n  a = Math.abs(a);\n  b = Math.abs(b);\n  while (b !== 0) {\n    const resto = a % b;\n    a = b;\n    b = resto;\n  }\n  return a;\n}`,
+          inputs: [
+            { id: 'a', label: 'Primeiro número (A)', placeholder: 'Ex: 48', hint: 'Número inteiro positivo.' },
+            { id: 'b', label: 'Segundo número (B)', placeholder: 'Ex: 18', hint: 'Número inteiro positivo.' }
+          ],
+          examples: [
+            { label: '48 e 18', values: { a: '48', b: '18' } },
+            { label: '105 e 35', values: { a: '105', b: '35' } },
+            { label: '81 e 54', values: { a: '81', b: '54' } }
+          ],
+          run(vals) {
+            let a = Number(vals.a);
+            let b = Number(vals.b);
+            if (!Number.isInteger(a) || !Number.isInteger(b) || a <= 0 || b <= 0) {
+              return { error: 'Informe dois números inteiros positivos.' };
+            }
+            const origA = a, origB = b;
+            const steps = [];
+            while (b !== 0) {
+              const resto = a % b;
+              steps.push(`${a} ÷ ${b} → resto = ${resto}`);
+              a = b;
+              b = resto;
+            }
+            steps.push(`Resto chegou a 0. MDC = ${a}.`);
+            return { inputText: `A = ${origA}, B = ${origB}`, resultText: `MDC = ${a}`, steps };
+          }
+        },
+        'busca-binaria': {
+          badge: 'Algoritmo #5 • Dividir para Conquistar',
+          title: 'Busca Binária',
+          subtitle: 'Localiza um elemento em um vetor ordenado descartando metade a cada passo.',
+          category: 'Busca O(log n)',
+          icon: 'search',
+          explanation: 'A Busca Binária compara o alvo com o elemento central de um vetor ordenado. Se forem iguais, retorna o índice; caso contrário, continua apenas na metade esquerda ou direita, alcançando complexidade O(log n).',
+          code: `function buscaBinaria(arr, alvo) {\n  let ini = 0, fim = arr.length - 1;\n  while (ini <= fim) {\n    const meio = Math.floor((ini + fim) / 2);\n    if (arr[meio] === alvo) return meio;\n    if (arr[meio] < alvo) ini = meio + 1;\n    else fim = meio - 1;\n  }\n  return -1;\n}`,
+          inputs: [
+            { id: 'lista', label: 'Lista ordenada (separada por vírgula)', placeholder: 'Ex: 2, 5, 8, 12, 16, 23, 38', hint: 'Os números serão ordenados automaticamente caso necessário.' },
+            { id: 'alvo', label: 'Valor buscado', placeholder: 'Ex: 23', hint: 'Número inteiro a localizar.' }
+          ],
+          examples: [
+            { label: 'Buscar 23', values: { lista: '2, 5, 8, 12, 16, 23, 38', alvo: '23' } },
+            { label: 'Buscar 10 (ausente)', values: { lista: '3, 7, 11, 15, 20, 28', alvo: '10' } }
+          ],
+          run(vals) {
+            const nums = vals.lista.split(',').map((s) => Number(s.trim()));
+            const alvo = Number(vals.alvo);
+            if (!vals.lista.trim() || nums.some((n) => !Number.isFinite(n))) {
+              return { error: 'Informe uma lista válida de números separados por vírgula.' };
+            }
+            if (!Number.isFinite(alvo)) {
+              return { error: 'Informe um valor buscado válido.' };
+            }
+            const arr = [...nums].sort((x, y) => x - y);
+            let ini = 0, fim = arr.length - 1;
+            const steps = [`Vetor ordenado: [${arr.join(', ')}]`];
+            let foundIdx = -1;
+            while (ini <= fim) {
+              const meio = Math.floor((ini + fim) / 2);
+              steps.push(`Intervalo [${ini}..${fim}], meio = índice ${meio} (valor ${arr[meio]})`);
+              if (arr[meio] === alvo) {
+                foundIdx = meio;
+                steps.push(`Encontrado! Valor ${alvo} está no índice ${meio}.`);
+                break;
+              }
+              if (arr[meio] < alvo) ini = meio + 1;
+              else fim = meio - 1;
+            }
+            if (foundIdx === -1) steps.push(`Valor ${alvo} não encontrado no vetor.`);
+            return {
+              inputText: `[${arr.join(', ')}], alvo = ${alvo}`,
+              resultText: foundIdx >= 0 ? `Encontrado no índice ${foundIdx}` : 'Não encontrado (-1)',
+              arrayVisual: arr.map((v, idx) => ({ val: v, highlight: idx === foundIdx })),
+              steps
+            };
+          }
+        },
+        'bubble-sort': {
+          badge: 'Algoritmo #6 • Ordenação',
+          title: 'Bubble Sort',
+          subtitle: 'Ordena um vetor comparando pares adjacentes e trocando-os quando fora de ordem.',
+          category: 'Ordenação O(n²)',
+          icon: 'swap_horiz',
+          explanation: 'O Bubble Sort percorre o vetor várias vezes, comparando elementos vizinhos e empurrando o maior valor para o final a cada passada, como bolhas subindo na água.',
+          code: `function bubbleSort(arr) {\n  const v = [...arr];\n  for (let i = 0; i < v.length - 1; i++) {\n    for (let j = 0; j < v.length - 1 - i; j++) {\n      if (v[j] > v[j + 1]) {\n        [v[j], v[j + 1]] = [v[j + 1], v[j]];\n      }\n    }\n  }\n  return v;\n}`,
+          inputs: [
+            { id: 'lista', label: 'Lista de números (separada por vírgula)', placeholder: 'Ex: 64, 34, 25, 12, 22', hint: 'Informe de 2 a 12 números.' }
+          ],
+          examples: [
+            { label: '5 números', values: { lista: '64, 34, 25, 12, 22' } },
+            { label: 'Ordem inversa', values: { lista: '9, 7, 5, 3, 1' } }
+          ],
+          run(vals) {
+            const nums = vals.lista.split(',').map((s) => Number(s.trim()));
+            if (nums.length < 2 || nums.length > 12 || nums.some((n) => !Number.isFinite(n))) {
+              return { error: 'Informe entre 2 e 12 números válidos separados por vírgula.' };
+            }
+            const v = [...nums];
+            const steps = [`Inicial: [${v.join(', ')}]`];
+            for (let i = 0; i < v.length - 1; i++) {
+              let swapped = false;
+              for (let j = 0; j < v.length - 1 - i; j++) {
+                if (v[j] > v[j + 1]) {
+                  [v[j], v[j + 1]] = [v[j + 1], v[j]];
+                  swapped = true;
+                  steps.push(`Troca (${v[j + 1]} ↔ ${v[j]}): [${v.join(', ')}]`);
+                }
+              }
+              if (!swapped) break;
+            }
+            return {
+              inputText: `[${nums.join(', ')}]`,
+              resultText: `[${v.join(', ')}]`,
+              arrayVisual: v.map((val) => ({ val, highlight: false })),
+              steps
+            };
+          }
+        }
+      };
+
+      let currentRoute = 'inicio';
+
+      function renderHomeCards() {
+        const grid = document.getElementById('homeCards');
+        grid.innerHTML = '';
+        Object.entries(ALGORITHMS).forEach(([key, algo]) => {
+          const card = document.createElement('a');
+          card.href = `#${key}`;
+          card.dataset.route = key;
+          card.setAttribute('data-component-id', 'card-interactive');
+          card.setAttribute('data-component-type', 'card');
+          card.setAttribute('data-component-variant', 'interactive');
+          card.className = 'bg-light-surface-container-lowest text-light-on-surface rounded-lg p-gutter-md shadow-[0_4px_20px_rgba(26,27,35,0.05)] hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(29,78,216,0.10)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-transform duration-state-change ease-state-change flex flex-col justify-between gap-gutter-md h-full';
+          card.innerHTML = `
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="inline-flex w-fit px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-light-primary font-label text-label-sm" data-design-text-token="label-sm">${algo.category}</span>
+                <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">${algo.title}</h3>
+              </div>
+              <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">${algo.icon}</span>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">${algo.subtitle}</p>
+          `;
+          card.addEventListener('click', (e) => {
+            e.preventDefault();
+            navigateTo(key);
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      function renderAlgorithmView(key) {
+        const algo = ALGORITHMS[key];
+        if (!algo) return;
+        document.getElementById('algoBadge').textContent = algo.badge;
+        document.getElementById('algoTitle').textContent = algo.title;
+        document.getElementById('algoSubtitle').textContent = algo.subtitle;
+        document.getElementById('algoExplanation').textContent = algo.explanation;
+        document.getElementById('algoCode').textContent = algo.code;
+
+        const inputsEl = document.getElementById('inputsContainer');
+        inputsEl.innerHTML = '';
+        algo.inputs.forEach((inp) => {
+          const label = document.createElement('label');
+          label.setAttribute('data-component-id', 'input-field-text');
+          label.setAttribute('data-component-type', 'input-field');
+          label.setAttribute('data-component-variant', 'text');
+          label.className = 'flex flex-col gap-gutter-xs';
+          label.innerHTML = `
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">${inp.label}</span>
+            <input type="text" id="input-${inp.id}" name="${inp.id}" placeholder="${inp.placeholder}" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none tabular-nums" />
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">${inp.hint}</span>
+          `;
+          inputsEl.appendChild(label);
+        });
+
+        const exEl = document.getElementById('examplesContainer');
+        exEl.innerHTML = '';
+        algo.examples.forEach((ex) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-high transition-colors duration-state-change';
+          btn.textContent = ex.label;
+          btn.addEventListener('click', () => {
+            Object.entries(ex.values).forEach(([k, v]) => {
+              const el = document.getElementById(`input-${k}`);
+              if (el) el.value = v;
+            });
+            executeAlgorithm(key);
+          });
+          exEl.appendChild(btn);
+        });
+
+        resetAlgorithmOutput();
+      }
+
+      function resetAlgorithmOutput() {
+        document.getElementById('errorBox').classList.add('hidden');
+        document.getElementById('resultBox').classList.add('hidden');
+        document.getElementById('visualArrayContainer').classList.add('hidden');
+        document.getElementById('stepsCounter').textContent = 'Aguardando execução...';
+        document.getElementById('stepsList').innerHTML = '<p class="font-body text-body-md text-light-on-surface-variant">Informe uma entrada e clique em <strong>Calcular</strong> (ou escolha um exemplo) para visualizar cada etapa.</p>';
+      }
+
+      function executeAlgorithm(key) {
+        const algo = ALGORITHMS[key];
+        const vals = {};
+        algo.inputs.forEach((inp) => {
+          vals[inp.id] = (document.getElementById(`input-${inp.id}`)?.value || '').trim();
+        });
+        const out = algo.run(vals);
+        const errBox = document.getElementById('errorBox');
+        const resBox = document.getElementById('resultBox');
+        const visBox = document.getElementById('visualArrayContainer');
+        const stepsList = document.getElementById('stepsList');
+
+        if (out.error) {
+          errBox.textContent = out.error;
+          errBox.classList.remove('hidden');
+          resBox.classList.add('hidden');
+          visBox.classList.add('hidden');
+          return;
+        }
+
+        errBox.classList.add('hidden');
+        resBox.classList.remove('hidden');
+        document.getElementById('resultValue').textContent = out.resultText;
+        document.getElementById('stepsCounter').textContent = `${out.steps.length} etapa(s)`;
+
+        if (out.arrayVisual && out.arrayVisual.length) {
+          visBox.classList.remove('hidden');
+          visBox.innerHTML = out.arrayVisual.map((item, idx) => `
+            <div class="flex flex-col items-center gap-1">
+              <div class="w-11 h-11 rounded-md flex items-center justify-center font-code text-code-md font-bold tabular-nums ${item.highlight ? 'bg-accent text-on-accent shadow-sm' : 'bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant/50'}">${item.val}</div>
+              <span class="font-code text-label-sm text-light-on-surface-variant tabular-nums">[${idx}]</span>
+            </div>
+          `).join('');
+        } else {
+          visBox.classList.add('hidden');
+        }
+
+        stepsList.innerHTML = out.steps.map((step, i) => `
+          <div class="flex items-start gap-gutter-sm px-gutter-md py-2 rounded-sm bg-light-surface-container-low">
+            <span class="font-code text-label-sm text-light-primary tabular-nums shrink-0">#${i + 1}</span>
+            <span class="font-body text-body-md text-light-on-surface">${step}</span>
+          </div>
+        `).join('');
+
+        const history = readHistory();
+        history.unshift({ date: formatNow(), algo: algo.title, input: out.inputText, result: out.resultText });
+        writeHistory(history);
+      }
+
+      function renderHistory() {
+        const items = readHistory();
+        const body = document.getElementById('historyBody');
+        const empty = document.getElementById('historyEmpty');
+        if (!items.length) {
+          body.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+        body.innerHTML = items.map((item) => `
+          <tr class="hover:bg-light-surface-container-low/60 transition-colors duration-state-change">
+            <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface-variant tabular-nums">${item.date}</td>
+            <td class="px-gutter-md py-3 font-label text-label-lg text-light-on-surface">${item.algo}</td>
+            <td class="px-gutter-md py-3 font-code text-code-md text-light-on-surface-variant tabular-nums">${item.input}</td>
+            <td class="px-gutter-md py-3 font-code text-code-md text-light-primary tabular-nums">${item.result}</td>
+          </tr>
+        `).join('');
+      }
+
+      function navigateTo(route) {
+        currentRoute = route;
+        document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
+        if (route === 'inicio') {
+          document.getElementById('view-inicio').classList.add('active');
+        } else if (route === 'historico') {
+          renderHistory();
+          document.getElementById('view-historico').classList.add('active');
+        } else if (route === 'sobre') {
+          document.getElementById('view-sobre').classList.add('active');
+        } else if (ALGORITHMS[route]) {
+          renderAlgorithmView(route);
+          document.getElementById('view-algoritmo').classList.add('active');
+        }
+        document.querySelectorAll('.nav-link, .nav-link-mobile').forEach((link) => {
+          const isActive = link.dataset.route === route;
+          link.classList.toggle('bg-light-primary', isActive);
+          link.classList.toggle('text-light-on-primary', isActive);
+          link.classList.toggle('text-light-on-surface-variant', !isActive);
+        });
+        document.getElementById('mobileNav').classList.add('hidden');
+        document.getElementById('menuToggle').setAttribute('aria-expanded', 'false');
+      }
+
+      document.querySelectorAll('[data-route], [data-goto]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          const target = el.dataset.route || el.dataset.goto;
+          if (target) navigateTo(target);
+        });
+      });
+
+      document.getElementById('menuToggle').addEventListener('click', () => {
+        const mob = document.getElementById('mobileNav');
+        const expanded = mob.classList.toggle('hidden') === false;
+        document.getElementById('menuToggle').setAttribute('aria-expanded', String(expanded));
+      });
+
+      document.getElementById('algoForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (ALGORITHMS[currentRoute]) executeAlgorithm(currentRoute);
+      });
+
+      document.getElementById('btnLimparCampos').addEventListener('click', () => {
+        document.querySelectorAll('#inputsContainer input').forEach((i) => { i.value = ''; });
+        resetAlgorithmOutput();
+      });
+
+      document.getElementById('btnClearHistory').addEventListener('click', () => {
+        writeHistory([]);
+        renderHistory();
+        const status = document.getElementById('historyStatus');
+        status.textContent = 'Histórico limpo com sucesso.';
+        status.classList.remove('hidden');
+        setTimeout(() => status.classList.add('hidden'), 2500);
+      });
+
+      renderHomeCards();
+      renderHistory();
+    })();
+  </script>
+
+
+</body></html>

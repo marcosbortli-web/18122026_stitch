@@ -1,0 +1,375 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Algorithm Calculator (Mobile) — AlgoLab SENAI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#F59E0B',
+        'on-accent': '#1A1B23',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#CAD3FF',
+        'light-secondary': '#855300',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEA619',
+        'light-on-secondary-container': '#684000',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFC9B7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-secondary': '#FFB95F',
+        'dark-on-secondary': '#472A00',
+        'dark-secondary-container': '#EE9800',
+        'dark-on-secondary-container': '#5B3800',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'code': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'code-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'step-highlight': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'step-highlight': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'step-highlight': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Header (identical shell) -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest/95 border-b border-light-outline-variant/40">
+      <div class="px-gutter-md h-14 flex items-center justify-between gap-gutter-sm">
+        <a href="#inicio" class="flex items-center gap-gutter-sm shrink-0" data-route="inicio">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-accent text-on-accent font-code text-label-sm font-bold shadow-sm">JS</span>
+          <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">AlgoLab SENAI</span>
+        </a>
+        <button id="menuToggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Abrir menu" aria-expanded="false" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+      <nav id="mobileNav" class="hidden border-t border-light-outline-variant/30 bg-light-surface-container-lowest px-gutter-md py-gutter-sm" aria-label="Navegação móvel">
+        <div class="flex flex-wrap gap-gutter-xs">
+          <a href="#inicio" data-route="inicio" class="nav-link-mobile px-3 py-1.5 rounded-full font-label text-label-sm text-light-on-surface-variant">Início</a>
+          <a href="#fibonacci" data-route="fibonacci" class="nav-link-mobile px-3 py-1.5 rounded-full font-label text-label-sm text-light-on-surface-variant">Fibonacci</a>
+          <a href="#primos" data-route="primos" class="nav-link-mobile px-3 py-1.5 rounded-full font-label text-label-sm text-light-on-surface-variant">Primos</a>
+          <a href="#fatorial" data-route="fatorial" class="nav-link-mobile px-3 py-1.5 rounded-full font-label text-label-sm text-light-on-surface-variant">Fatorial</a>
+          <a href="#mdc" data-route="mdc" class="nav-link-mobile px-3 py-1.5 rounded-full font-label text-label-sm text-light-on-surface-variant">MDC</a>
+          <a href="#busca-binaria" data-route="busca-binaria" class="nav-link-mobile px-3 py-1.5 rounded-full font-label text-label-sm bg-light-primary text-light-on-primary">Busca Binária</a>
+          <a href="#bubble-sort" data-route="bubble-sort" class="nav-link-mobile px-3 py-1.5 rounded-full font-label text-label-sm text-light-on-surface-variant">Bubble Sort</a>
+          <a href="#historico" data-route="historico" class="nav-link-mobile px-3 py-1.5 rounded-full font-label text-label-sm text-light-on-surface-variant">Histórico</a>
+          <a href="#sobre" data-route="sobre" class="nav-link-mobile px-3 py-1.5 rounded-full font-label text-label-sm text-light-on-surface-variant">Sobre</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Mobile Content -->
+    <main class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <span id="algoBadge" class="inline-flex w-fit px-3 py-1 rounded-full bg-light-surface-container-low text-light-primary font-label text-label-sm" data-design-text-token="label-sm">Algoritmo #5 • Dividir para Conquistar</span>
+        <h1 id="algoTitle" class="font-display text-display-lg-mobile text-light-on-surface" data-design-text-token="display-lg-mobile">Busca Binária</h1>
+        <p id="algoSubtitle" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Localiza um elemento em um vetor ordenado descartando metade a cada passo.</p>
+      </div>
+
+      <!-- Testar Algoritmo -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest text-light-on-surface rounded-lg p-gutter-md shadow-[0_4px_20px_rgba(26,27,35,0.05)] flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Testar Algoritmo</h2>
+          <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">tune</span>
+        </header>
+
+        <form id="algoForm" class="flex flex-col gap-gutter-md" novalidate>
+          <div id="inputsContainer" class="flex flex-col gap-gutter-sm"></div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="submit" id="btnCalcular" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-[44px] inline-flex items-center justify-center px-gutter-md py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm active:scale-[0.98] transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Calcular</span>
+            </button>
+            <button type="button" id="btnLimparCampos" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="min-h-[44px] inline-flex items-center justify-center px-gutter-md py-2.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-lg active:scale-[0.98] transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Limpar</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="pt-gutter-sm border-t border-light-outline-variant/30 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Exemplos rápidos:</span>
+          <div id="examplesContainer" class="flex flex-wrap gap-gutter-xs"></div>
+        </div>
+
+        <div id="errorBox" class="hidden rounded-md bg-light-error-container text-light-on-error-container px-gutter-md py-3 font-body text-body-md" role="alert"></div>
+
+        <div id="resultBox" class="hidden rounded-md bg-success-container text-on-success-container px-gutter-md py-3 flex flex-col gap-gutter-xs" aria-live="polite">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Resultado:</span>
+          <div id="resultValue" class="font-code text-code-md font-semibold tabular-nums"></div>
+        </div>
+      </article>
+
+      <!-- Passo a Passo Visual -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest text-light-on-surface rounded-lg p-gutter-md shadow-[0_4px_20px_rgba(26,27,35,0.05)] flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Passo a Passo</h2>
+          <span id="stepsCounter" class="px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums" data-design-text-token="label-sm">5 etapas</span>
+        </div>
+        <div id="visualArrayContainer" class="hidden flex flex-wrap items-center gap-gutter-xs p-gutter-sm rounded-md bg-light-surface-container-low"></div>
+        <div id="stepsList" class="flex flex-col gap-gutter-xs"></div>
+      </article>
+
+      <!-- Código JavaScript -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest text-light-on-surface rounded-lg p-gutter-md shadow-[0_4px_20px_rgba(26,27,35,0.05)] flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Implementação JS</h2>
+        <p id="algoExplanation" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md"></p>
+        <pre class="rounded-md bg-light-inverse-surface text-light-inverse-on-surface p-gutter-md overflow-x-auto font-code text-code-md"><code id="algoCode"></code></pre>
+      </article>
+    </main>
+
+    <!-- Mobile Footer -->
+    <footer class="border-t border-light-outline-variant/40 bg-light-surface-container-lowest px-gutter-md py-gutter-md">
+      <p class="font-body text-label-sm text-light-on-surface-variant text-center" data-design-text-token="label-sm">
+        Projeto SENAI — AlgoLab JavaScript
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const ALGO = {
+        explanation: 'A Busca Binária compara o alvo com o elemento central de um vetor ordenado, descartando metade dos elementos a cada iteração.',
+        code: `function buscaBinaria(arr, alvo) {\n  let ini = 0, fim = arr.length - 1;\n  while (ini <= fim) {\n    const meio = Math.floor((ini + fim) / 2);\n    if (arr[meio] === alvo) return meio;\n    if (arr[meio] < alvo) ini = meio + 1;\n    else fim = meio - 1;\n  }\n  return -1;\n}`,
+        inputs: [
+          { id: 'lista', label: 'Lista ordenada', placeholder: '2, 5, 8, 12, 16, 23, 38' },
+          { id: 'alvo', label: 'Valor buscado', placeholder: '23' }
+        ],
+        examples: [
+          { label: 'Buscar 23', values: { lista: '2, 5, 8, 12, 16, 23, 38', alvo: '23' } },
+          { label: 'Buscar 10', values: { lista: '3, 7, 11, 15, 20', alvo: '10' } }
+        ]
+      };
+
+      document.getElementById('algoExplanation').textContent = ALGO.explanation;
+      document.getElementById('algoCode').textContent = ALGO.code;
+
+      const inputsEl = document.getElementById('inputsContainer');
+      inputsEl.innerHTML = ALGO.inputs.map((inp) => `
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">${inp.label}</span>
+          <input type="text" id="input-${inp.id}" placeholder="${inp.placeholder}" class="w-full min-h-[44px] rounded-md bg-light-surface-container-low border border-light-outline-variant px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none tabular-nums" />
+        </label>
+      `).join('');
+
+      const exEl = document.getElementById('examplesContainer');
+      ALGO.examples.forEach((ex) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'px-3 py-1.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm';
+        btn.textContent = ex.label;
+        btn.addEventListener('click', () => {
+          document.getElementById('input-lista').value = ex.values.lista;
+          document.getElementById('input-alvo').value = ex.values.alvo;
+          runCalc();
+        });
+        exEl.appendChild(btn);
+      });
+
+      function runCalc() {
+        const rawList = document.getElementById('input-lista').value;
+        const rawAlvo = document.getElementById('input-alvo').value;
+        const nums = rawList.split(',').map((s) => Number(s.trim()));
+        const alvo = Number(rawAlvo);
+        const errBox = document.getElementById('errorBox');
+        const resBox = document.getElementById('resultBox');
+        const visBox = document.getElementById('visualArrayContainer');
+        const stepsList = document.getElementById('stepsList');
+
+        if (!rawList.trim() || nums.some((n) => !Number.isFinite(n)) || !Number.isFinite(alvo)) {
+          errBox.textContent = 'Informe uma lista válida e um número alvo.';
+          errBox.classList.remove('hidden');
+          resBox.classList.add('hidden');
+          visBox.classList.add('hidden');
+          return;
+        }
+
+        errBox.classList.add('hidden');
+        const arr = [...nums].sort((a, b) => a - b);
+        let ini = 0, fim = arr.length - 1, foundIdx = -1;
+        const steps = [`Vetor: [${arr.join(', ')}]`];
+        while (ini <= fim) {
+          const meio = Math.floor((ini + fim) / 2);
+          steps.push(`[${ini}..${fim}] → meio ${meio} (${arr[meio]})`);
+          if (arr[meio] === alvo) {
+            foundIdx = meio;
+            steps.push(`Encontrado no índice ${meio}!`);
+            break;
+          }
+          if (arr[meio] < alvo) ini = meio + 1;
+          else fim = meio - 1;
+        }
+        if (foundIdx === -1) steps.push(`Valor ${alvo} não encontrado.`);
+
+        resBox.classList.remove('hidden');
+        document.getElementById('resultValue').textContent = foundIdx >= 0 ? `Encontrado no índice ${foundIdx}` : 'Não encontrado (-1)';
+        document.getElementById('stepsCounter').textContent = `${steps.length} etapas`;
+        visBox.classList.remove('hidden');
+        visBox.innerHTML = arr.map((v, idx) => `
+          <div class="flex flex-col items-center gap-0.5">
+            <div class="w-10 h-10 rounded-md flex items-center justify-center font-code text-code-md font-bold tabular-nums ${idx === foundIdx ? 'bg-accent text-on-accent shadow-sm' : 'bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant/50'}">${v}</div>
+            <span class="font-code text-label-sm text-light-on-surface-variant tabular-nums">[${idx}]</span>
+          </div>
+        `).join('');
+        stepsList.innerHTML = steps.map((s, i) => `
+          <div class="flex items-start gap-gutter-sm px-3 py-2 rounded-sm bg-light-surface-container-low">
+            <span class="font-code text-label-sm text-light-primary tabular-nums">#${i + 1}</span>
+            <span class="font-body text-body-md text-light-on-surface">${s}</span>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('algoForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        runCalc();
+      });
+
+      document.getElementById('btnLimparCampos').addEventListener('click', () => {
+        document.getElementById('input-lista').value = '';
+        document.getElementById('input-alvo').value = '';
+        document.getElementById('resultBox').classList.add('hidden');
+        document.getElementById('visualArrayContainer').classList.add('hidden');
+        document.getElementById('stepsCounter').textContent = 'Aguardando...';
+        document.getElementById('stepsList').innerHTML = '';
+      });
+
+      document.getElementById('menuToggle').addEventListener('click', () => {
+        const mob = document.getElementById('mobileNav');
+        const expanded = mob.classList.toggle('hidden') === false;
+        document.getElementById('menuToggle').setAttribute('aria-expanded', String(expanded));
+      });
+
+      document.getElementById('input-lista').value = '2, 5, 8, 12, 16, 23, 38';
+      document.getElementById('input-alvo').value = '23';
+      runCalc();
+    })();
+  </script>
+
+
+</body></html>
